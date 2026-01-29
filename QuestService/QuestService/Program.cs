@@ -4,7 +4,10 @@ using MapsterMapper;
 using MassTransit;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using QuestService.Application.Features.Consumers;
 using QuestService.Application.Features.Quests.Commands;
+using QuestService.Application.Features.Quests.Sagas;
+using QuestService.Domain.Events;
 using QuestService.Infrastructure.Interfaces;
 using QuestService.Infrastructure.Persistence;
 using QuestService.Infrastructure.Repositories;
@@ -48,14 +51,20 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddMassTransit(x =>
 {
+    // Enregistrer le consumer
+    x.AddConsumer<CompleteDungeonConsumer>();
 
+    // Enregistrer la Saga State Machine
+    x.AddSagaStateMachine<QuestProgressSaga, QuestProgressSagaState>()
+        .InMemoryRepository(); 
+    
     // RabbitMQ
     x.UsingRabbitMq((context, cfg) =>
     {
         // URL du RabbitMQ (dev: localhost:5672, prod: service name)
         var rabbitMqHost = builder.Configuration["RabbitMQ:Host"] ?? "localhost";
         var rabbitMqPort = ushort.Parse(builder.Configuration["RabbitMQ:Port"] ?? "5672");
-
+        
         cfg.Host(rabbitMqHost, rabbitMqPort, "/", h =>
         {
             h.Username("admin");

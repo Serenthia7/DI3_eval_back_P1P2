@@ -9,6 +9,8 @@ public class QuestDbContext : DbContext
         : base(options)
     {
     }
+
+    public DbSet<InboxState> InboxStates { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

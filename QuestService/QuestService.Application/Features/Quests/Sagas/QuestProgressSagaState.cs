@@ -13,10 +13,6 @@ public class QuestProgressSagaState : SagaStateMachineInstance
 
     public int EventType { get; set; }
 
-    public DateTime CreatedAt { get; set; }
-
-    public DateTime UpdatedAt { get; set; }
-
     public int QuestsUpdated { get; set; }
  
     public int QuestsCompleted { get; set; }

@@ -5,7 +5,7 @@ public class InboxState
     /// <summary>
     /// Identifiant unique de l'événement (clé primaire).
     /// </summary>
-    public int EventId { get; set; }
+    public Guid EventId { get; set; }
     
     /// <summary>
     /// Type de l'événement (ex: "GameCompletedEvent").

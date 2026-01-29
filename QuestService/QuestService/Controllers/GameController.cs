@@ -15,16 +15,14 @@ public class GameController(IPublishEndpoint publishEndpoint) : ControllerBase
         {
             EventId = request.EventId,
             PlayerId = request.PlayerId,
-            EventType = request.EventType,
-            OccurredAt = DateTime.UtcNow,
+            EventType = request.EventType
         };
         await publishEndpoint.Publish(gameEvent, cancellationToken);
         
         return Accepted(new
         {
             Message = "Event published successfully",
-            EventId = gameEvent.EventId,
-            PublishedAt = gameEvent.OccurredAt
+            EventId = gameEvent.EventId
         });
         
     }

@@ -12,7 +12,7 @@ using QuestService.Infrastructure.Persistence;
 namespace QuestService.Infrastructure.Migrations
 {
     [DbContext(typeof(QuestDbContext))]
-    [Migration("20260128182416_InboxState")]
+    [Migration("20260129083643_InboxState")]
     partial class InboxState
     {
         /// <inheritdoc />
@@ -27,11 +27,9 @@ namespace QuestService.Infrastructure.Migrations
 
             modelBuilder.Entity("QuestService.Domain.Entities.InboxState", b =>
                 {
-                    b.Property<int>("EventId")
+                    b.Property<Guid>("EventId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("EventId"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("ConsumerType")
                         .IsRequired()
